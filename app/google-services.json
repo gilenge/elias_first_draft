@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "977469021652",
+    "project_id": "gameroom-960e3",
+    "storage_bucket": "gameroom-960e3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:977469021652:android:a665d61c99d938a4044a41",
+        "android_client_info": {
+          "package_name": "com.example.elias_first_draft"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDaKGRYHL527ShMnDVFKP4UykITbUdkNzg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
