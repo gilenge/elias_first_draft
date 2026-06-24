@@ -13,21 +13,14 @@ import com.google.firebase.auth.UserProfileChangeRequest;
 
 public class Auth {
 
-
-    interface onAuthListener
-    {
+    interface onAuthListener {
         void onAuthComplete(boolean success);
     }
-
-
-
-
 
     // this is a single instance for all Auth objects!!!!!
     private FirebaseAuth auth = FirebaseAuth.getInstance();
 
-    public boolean hasUserAuthenticated()
-    {
+    public boolean hasUserAuthenticated() {
 
         return (auth.getCurrentUser()!=null);
 
@@ -37,11 +30,11 @@ public class Auth {
     {
         return auth.getCurrentUser().getUid();
     }
-
+    // כדאי להוסיף לפונקציה הזו שתחזיר רק במידה ויש אותנטיקציה? לעשות שימוש בפונקציה אחת למעלה?
 
     // will not wait to finish auth
     // onComplete will be in a different place
-    public void   authenticateUser(String email, String password, String nickname, onAuthListener listener) {
+    public void authenticateUser(String email, String password, String nickname, onAuthListener listener) {
         auth.createUserWithEmailAndPassword(email, password).addOnCompleteListener(new OnCompleteListener<AuthResult>() {
             @Override
             public void onComplete(@NonNull Task<AuthResult> task) {
@@ -67,28 +60,17 @@ public class Auth {
         });
     }
 
-        public String getUserName()
-        {
-            return getFBUser().getDisplayName();
-        }
-
-
-
-
-
-
-
-    public void signOut()
+    public String getUserName()
     {
-        auth.signOut();
-
+        return getFBUser().getDisplayName();
     }
 
-    public FirebaseUser getFBUser()
-    {
+    public void signOut(){
+        auth.signOut();
+    }
+
+    public FirebaseUser getFBUser() {
         return auth.getCurrentUser();
     }
-
-
 
 }

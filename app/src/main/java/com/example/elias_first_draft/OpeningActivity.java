@@ -33,10 +33,6 @@ import com.google.firebase.firestore.FirebaseFirestore;
 public class OpeningActivity extends AppCompatActivity {
 
     private ActivityResultLauncher<String> pickImageLauncher;
-    private ImageView ivProfile;
-    private Uri selectedImageUri;
-
-
     private Auth authClass;
 
     @Override
@@ -47,18 +43,7 @@ public class OpeningActivity extends AppCompatActivity {
 
         authClass =  new Auth();
 
-   //     authClass.signOut();
-
-        ivProfile = findViewById(R.id.ivProfile);
-        pickImageLauncher = registerForActivityResult(
-                new ActivityResultContracts.GetContent(),
-                uri -> {
-                    if (uri != null) {
-                        selectedImageUri = uri;
-                        ivProfile.setImageURI(uri);
-                    }
-                }
-        );
+        //authClass.signOut();
 
         if (authClass.hasUserAuthenticated())
         {
@@ -85,12 +70,9 @@ public class OpeningActivity extends AppCompatActivity {
                 if (success) // we have a coffee!
                 {
                     // add the nickname
-
                     addUserToFirestore();
-
                 }
             }
-
 
         });
     }
@@ -101,10 +83,8 @@ public class OpeningActivity extends AppCompatActivity {
         FirebaseFirestore fb = FirebaseFirestore.getInstance();
 
         EditText etName = findViewById(R.id.etName);
-        ImageView ivProfile = findViewById(R.id.ivProfile);
         String name = valueOf(etName.getText().toString());
 
-        //User u = new User(name, url);
         User u = new User(name);
 
         fb.collection("Users").document(authClass.getUID()).set(u).addOnCompleteListener(new OnCompleteListener<Void>() {
@@ -124,7 +104,4 @@ public class OpeningActivity extends AppCompatActivity {
         startActivity(intent);
         finish();
     }
-
-    public void choosePic(View view){
-        pickImageLauncher.launch("image/*");
-    }}
+}

@@ -139,8 +139,6 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         intent.putExtra("gameCode", gameCode);
         intent.putExtra("isHost", isHost);
 
-
-
         startActivity(intent);
     }
 }

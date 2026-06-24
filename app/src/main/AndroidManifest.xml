@@ -12,6 +12,12 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Elias_first_draft">
         <activity
+            android:name=".EndOfTheGameActivity"
+            android:exported="false" />
+        <activity
+            android:name=".GameActivity"
+            android:exported="false" />
+        <activity
             android:name=".WaitingRoom"
             android:exported="false"
             android:theme="@style/Theme.Elias_first_draft" />

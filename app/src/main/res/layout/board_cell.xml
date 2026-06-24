@@ -1,0 +1,47 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="48dp"
+    android:layout_height="48dp"
+    android:layout_margin="4dp">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#D32F2F"
+        android:padding="4dp">
+
+        <TextView
+            android:id="@+id/cellNumber"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="1"
+            android:textSize="12sp"
+            android:textColor="#FFFFFF"
+            android:layout_alignParentTop="true"
+            android:layout_alignParentStart="true" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_centerInParent="true">
+
+            <View
+                android:id="@+id/group0"
+                android:layout_width="18dp"
+                android:layout_height="16dp"
+                android:layout_margin="2dp"
+                android:background="@android:color/holo_blue_bright"
+                android:visibility="invisible" />
+
+            <View
+                android:id="@+id/group1"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_margin="2dp"
+                android:background="#FFEB3B"
+                android:visibility="invisible"/>
+        </LinearLayout>
+
+    </RelativeLayout>
+
+</FrameLayout>
